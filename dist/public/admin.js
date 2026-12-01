@@ -4484,11 +4484,11 @@
         power.type = 'button'
         power.className = 'skill-icon power' + (running ? ' on' : '')
         if (installed) {
-            power.innerHTML = treeIcon('power', 16)
+            power.innerHTML = treeIcon('power', 22)
             power.title = running ? 'Stop ' + item.id : 'Start ' + item.id
             power.addEventListener('click', ev => { ev.stopPropagation(); togglePluginPower(item.id, running) })
         } else {
-            power.innerHTML = treeIcon('install', 16)
+            power.innerHTML = treeIcon('install', 22)
             power.title = repo ? 'Install ' + item.id : 'No repository for this node'
             power.disabled = !repo
             power.addEventListener('click', ev => { ev.stopPropagation(); installTreePlugin(item.id, repo) })
@@ -6907,7 +6907,7 @@
             .skill-root .skill-branch-card strong { font-size: 1.1rem; }
             .skill-branch-card small { font-size: .78rem; opacity: .7; }
             .skill-glow { display: none !important; }
-            .skill-drag-handle { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 30px; color: var(--active-comment-contrast, #888) !important; cursor: grab; font-size: 16px; line-height: 1; touch-action: none; }
+            .skill-drag-handle { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 30px; color: var(--active-comment-contrast, #888) !important; cursor: grab; font-size: 16px; line-height: 1; touch-action: none; }
             .skill-drag-handle::before { content: ''; position: absolute; inset: -6px; }
             .skill-drag-handle:active { cursor: grabbing; }
             .skill-branch-card { padding-left: 34px; padding-right: 48px; }
@@ -6949,7 +6949,7 @@
             .skill-menu button { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 3px; background: transparent; color: var(--active-text, #ddd) !important; text-align: left; font: inherit; font-size: .82rem; cursor: pointer; }
             .skill-menu button:hover { background-color: var(--active-mild-contrast, rgba(127,127,127,.16)) !important; }
             .skill-menu button.danger { color: var(--active-danger, #ef5350) !important; }
-            .skill-card { display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 4px 0 3px; border: 1px solid var(--active-grid-contrast, rgba(127,127,127,.4)); border-radius: 4px; background-color: var(--active-button-bg, #1b1b1b) !important; color: var(--active-text, #e8e8e8) !important; cursor: grab; }
+            .skill-card { display: flex; align-items: center; gap: 0; height: 52px; padding: 0 4px 0 0; border: 1px solid var(--active-grid-contrast, rgba(127,127,127,.4)); border-radius: 4px; background-color: var(--active-button-bg, #1b1b1b) !important; color: var(--active-text, #e8e8e8) !important; cursor: grab; }
             .skill-plugin.running .skill-card { border-color: var(--active-good-contrast, #4caf50); border-left-width: 3px !important; }
             .skill-plugin.stopped .skill-card { opacity: 1; filter: none; }
             .skill-plugin.missing .skill-card { border-style: dashed; opacity: 1; filter: none; }
@@ -7003,10 +7003,11 @@
                 border-bottom-color: #4caf50 !important;
             }
             .skill-plugin.missing.hug3o .skill-card { border-color: var(--active-text, rgba(255,153,0,.45)); }
-            .skill-name { flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: .94rem; font-weight: 500; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; cursor: pointer; }
+            .skill-name { flex: 1 1 auto; min-width: 0; margin-left: 5px; overflow: hidden; font-size: .94rem; font-weight: 500; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; cursor: pointer; }
             .skill-ver { flex: 0 0 auto; font-size: .8rem; opacity: .7; color: var(--active-comment-contrast, inherit) !important; }
             .skill-card-actions { display: flex; flex: 0 0 auto; gap: 0; }
             .skill-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 3px; border: 0; border-radius: 4px; background: transparent; color: var(--active-comment-contrast, rgba(170,170,170,.9)) !important; cursor: pointer; }
+            .skill-icon.power { width: 31px; height: 31px; padding: 2px; margin-left: -2px; }
             .skill-icon:hover { background: var(--active-mild-contrast, rgba(255,255,255,.08)) !important; color: var(--active-text, #fff) !important; }
             .skill-icon.power.on { color: var(--active-good-contrast, #4caf50) !important; }
             .skill-icon.info { color: var(--active-text, #ff9800) !important; }
