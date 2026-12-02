@@ -8,7 +8,7 @@
 // The proxy is deliberately scoped: only hostnames in `githubHosts` are tunneled.
 // Everything else keeps using the normal network path.
 
-exports.version = 42.0
+exports.version = 42.1
 exports.apiRequired = [12.7, 13.73]
 exports.description = "GitHub-only VPN proxy + persistent cache for plugin/HFS updates, a portable plugin catalog mirror, admin-panel Installed enhancements, and a draggable visual Plugin Skill Tree."
 exports.repo = "hugo529100/hfs-Plugins-Optimizer"
@@ -335,6 +335,27 @@ exports.init = async api => {
             && (Array.isArray(tree.roots) || Array.isArray(tree.mains) || Array.isArray(tree.categories))
     }
 
+    function basicTree() {
+        return {
+            version: 1,
+            schema: 2,
+            roots: [
+                { id: 'hfs3', label: 'HFS3', plugins: [], locked: true, colorIndex: 8 },
+                { id: 'server', label: 'Computer', plugins: [], locked: true, colorIndex: 1 },
+            ],
+            mains: [
+                { id: 'frontend', label: 'Frontend', order: 0, root: 'hfs3', plugins: [], locked: true, colorIndex: 9 },
+                { id: 'backend', label: 'Backend', order: 1, root: 'hfs3', plugins: [], locked: true, colorIndex: 1 },
+            ],
+            categories: [],
+            positions: {},
+            pluginMeta: {},
+            pluginColors: {},
+            stars: [],
+            updatedAt: Date.now(),
+        }
+    }
+
     async function loadTree() {
         // The saved tree is authoritative. The live plugin list only decorates
         // it, so plugin updates and temporary missing rows never rebuild or
@@ -351,11 +372,12 @@ exports.init = async api => {
             tree = await readJson(TREE_DEFAULT).catch(() => null)
             fromBackup = false
         }
+        if (!isValidTree(tree)) tree = basicTree()
         if (isValidTree(tree)) {
             if (fromBackup) await writeJson(TREE_FILE, tree).catch(e => logError('restore tree.json: ' + e.message))
             await writeJson(TREE_BACKUP_FILE, tree).catch(e => logError('backup tree.json: ' + e.message))
         }
-        treeCache = isValidTree(tree) ? tree : null
+        treeCache = tree
         return treeCache
     }
 

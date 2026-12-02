@@ -1840,9 +1840,21 @@
         }
         // Read the saved tree first. get_plugins is only a decoration/status
         // source; it must never recreate or overwrite the saved branch tree.
-        const treeRes = await rest('pluginsOptimizer_tree')
-        if (!treeRes?.tree) throw Error('invalid tree data')
-        const serverTree = normalizeTree(treeRes.tree)
+        const treeRes = await rest('pluginsOptimizer_tree').catch(() => null)
+        const fallbackTree = {
+            schema: 2,
+            roots: [
+                { id: 'hfs3', label: 'HFS3', plugins: [], locked: true, colorIndex: 8 },
+                { id: 'server', label: 'Computer', plugins: [], locked: true, colorIndex: 1 },
+            ],
+            mains: [
+                { id: 'frontend', label: 'Frontend', order: 0, root: 'hfs3', plugins: [], locked: true, colorIndex: 9 },
+                { id: 'backend', label: 'Backend', order: 1, root: 'hfs3', plugins: [], locked: true, colorIndex: 1 },
+            ],
+            categories: [],
+            positions: {},
+        }
+        const serverTree = normalizeTree(treeRes?.tree || fallbackTree)
         const backup = readTreeBackup()
         if (backup && treeUpdatedAt(backup.tree) > treeUpdatedAt(serverTree)) {
             // The page was refreshed before the async save finished (or the save
