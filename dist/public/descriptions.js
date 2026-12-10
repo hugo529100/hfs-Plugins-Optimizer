@@ -25,7 +25,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Show thumbnails for images in place of icons. It uses EXIF if available.",
     "version": 5,
     "source": "plugin",
-    "updatedAt": 1795367285904
+    "updatedAt": 1796869397530
   },
   "8gudbits/hfs-cmdlink": {
     "id": "cmdlink",
@@ -61,7 +61,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Thumbnails engine. Install this and then the thumbnails plugin.",
     "version": 1.4,
     "source": "plugin",
-    "updatedAt": 1795367285783
+    "updatedAt": 1796869399836
   },
   "8gudbits/hfs-server-info": {
     "id": "server-info",
@@ -106,7 +106,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Allows you to turn on other computers in your network remotely using HFS on your home-server",
     "version": 1.22,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "rejetto/reverse-proxy": {
     "id": "reverse-proxy",
@@ -133,7 +133,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Expand file-show to support any file format supported by the browser",
     "version": 1.03,
     "source": "plugin",
-    "updatedAt": 1795367284023
+    "updatedAt": 1796789596450
   },
   "hugo529100/hfs-Orange-theme": {
     "id": "Orange-theme",
@@ -142,7 +142,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "To modifying the HFS3 interface to make it more suitable for daily management and browsing of images and videos.",
     "version": 6.9,
     "source": "plugin",
-    "updatedAt": 1795841509606
+    "updatedAt": 1796789546974
   },
   "rejetto/hfs-show-md": {
     "id": "show-md",
@@ -196,7 +196,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "A clean and pure music player with high-resolution audio support",
     "version": 10.1,
     "source": "plugin",
-    "updatedAt": 1796459201931
+    "updatedAt": 1796869398351
   },
   "rejetto/hfs-auto-tiles": {
     "id": "auto-tiles",
@@ -214,7 +214,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Frontend UI customization plugin - Hide/show buttons, reorder menu bar, add refresh, fullscreen controls, tile size toggle, and collapse toggle.",
     "version": 3.4,
     "source": "plugin",
-    "updatedAt": 1795839850409
+    "updatedAt": 1796869397769
   },
   "hugo529100/hfs-Image-browser": {
     "id": "Image-browser",
@@ -223,7 +223,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "High-efficiency Picasa-style image browser with thumbnail strip, progressive preview, and smart deferred loading.",
     "version": 9.6,
     "source": "plugin",
-    "updatedAt": 1796370794983
+    "updatedAt": 1796869397490
   },
   "rejetto/hfs-subtitles": {
     "id": "subtitles",
@@ -241,7 +241,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "A lightweight Video.js player for HFS with stable playlist navigation, per-video intro-skip memory, built-in FFmpeg or unsupported-videos decoding, subtitle integration, resume playback, keyboard shortcuts and mobile gestures.",
     "version": 5.52,
     "source": "plugin",
-    "updatedAt": 1796050205836
+    "updatedAt": 1796869397226
   },
   "rejetto/download-quota": {
     "id": "download-quota",
@@ -256,10 +256,10 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "id": "unsupported-videos",
     "repo": "rejetto/unsupported-videos",
     "author": "rejetto",
-    "description": "Enable playing of video files not directly supported by the browser. Works only when you click \"show\". This can be heavy on the CPU of the server, as a real-time conversion is started, so please configure restrictions.",
-    "version": 0.4,
+    "description": "Play videos with unsupported video or audio tracks in Show. Other player plugins can also check whether audio conversion is needed. Real-time conversion uses server CPU, so please configure restrictions.",
+    "version": 1,
     "source": "plugin",
-    "updatedAt": 1796557948200
+    "updatedAt": 1796869402310
   },
   "rejetto/hfs-proxy-header-auth": {
     "id": "proxy-header-auth",
@@ -286,7 +286,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Automatically delete rotated log files older than a configurable number of days",
     "version": 1.02,
     "source": "plugin",
-    "updatedAt": 1795405137103
+    "updatedAt": 1796869397930
   },
   "rejetto/rich-folder": {
     "id": "rich-folder",
@@ -313,7 +313,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Extract Windows icons for files and folders using native Windows icon resources.",
     "version": 2,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "rejetto/hfs-opds": {
     "id": "opds",
@@ -340,7 +340,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Freezes listings of very big folders and serves them page by page, lazily. The first visit starts building the frozen list; the next visit opens instantly.",
     "version": 10.3,
     "source": "plugin",
-    "updatedAt": 1796476150217
+    "updatedAt": 1796870144424
   },
   "feuerswut/hfs-trashbin": {
     "id": "trashbin",
@@ -352,13 +352,13 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "updatedAt": 1795365879960
   },
   "hugo529100/hfs-Rightclick-menu": {
-    "id": "hugo529100/hfs-Rightclick-menu",
+    "id": "Rightclick-menu",
     "repo": "hugo529100/hfs-Rightclick-menu",
     "author": "hugo529100",
-    "description": "Replaces the browser's context menu with the HFS file menu, based on VenB304 and fix. Added support for Chinese and special characters. In mobile mode, long press to bring up the menu.",
-    "version": 1.6,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "description": "Replaces the browser's context menu with the HFS file menu, based on VenB304 and fix. Added support for Chinese and special characters. Hides the per-entry menu buttons on desktop and mobile; long press still works on touch devices.",
+    "version": 1.7,
+    "source": "plugin",
+    "updatedAt": 1796870185798
   },
   "kran27/code-preview": {
     "id": "code-preview",
@@ -370,13 +370,13 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "updatedAt": 1795365879904
   },
   "hugo529100/hfs-Hide-file": {
-    "id": "hugo529100/hfs-Hide-file",
+    "id": "Hide-file",
     "repo": "hugo529100/hfs-Hide-file",
     "author": "hugo529100",
     "description": "Hide specified files and folders from the file list. Supports wildcard patterns for flexible matching.",
     "version": 1,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796789430142
   },
   "buildnbrk/hfs-extension-icons": {
     "id": "extension-icons",
@@ -394,7 +394,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Auto backup descript.ion files",
     "version": 1.1,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "VenB304/hfs-select-icon": {
     "id": "select-icon",
@@ -439,7 +439,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Retro 8-bit colour filters for images and interface, with Cyberpunk 2077 day/night palettes and a matching neon UI",
     "version": 13,
     "source": "plugin",
-    "updatedAt": 1795997329048
+    "updatedAt": 1796869397966
   },
   "hugo529100/hfs-Ai-chat": {
     "id": "Ai-chat",
@@ -451,13 +451,13 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "updatedAt": 1795363697709
   },
   "hugo529100/hfs-Bmp-support": {
-    "id": "hugo529100/hfs-Bmp-support",
+    "id": "Bmp-support",
     "repo": "hugo529100/hfs-Bmp-support",
     "author": "hugo529100",
     "description": "BMP cached server-side support for HFS - converts BMP to JPG on the fly for preview with Show and generates thumbnails",
     "version": 1.3,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796869207254
   },
   "buildnbrk/hfs-retro-emulator": {
     "id": "buildnbrk/hfs-retro-emulator",
@@ -466,7 +466,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Runs compatible ROM files from your HFS shares in an in-browser emulator (EmulatorJS) for supported retro systems. No ROMs or BIOS files are included.",
     "version": 1.1,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "buildnbrk/hfs-group-ptt": {
     "id": "group-ptt",
@@ -511,7 +511,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Silence known harmless console errors by keyword",
     "version": 2.2,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "rejetto/hfs-click-icon-to-show": {
     "id": "click-icon-to-show",
@@ -520,7 +520,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Clicking an icon will be like clicking \"show\" in the menu",
     "version": 1.1,
     "source": "plugin",
-    "updatedAt": 1795367270473
+    "updatedAt": 1796789473604
   },
   "rejetto/reupload": {
     "id": "reupload",
@@ -547,16 +547,16 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Customize file icons",
     "version": 3.34,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "hugo529100/hfs-Page-scale-custom": {
-    "id": "hugo529100/hfs-Page-scale-custom",
+    "id": "Page-scale-custom",
     "repo": "hugo529100/hfs-Page-scale-custom",
     "author": "hugo529100",
     "description": "Accessibility helper that lets users customize max-width, zoom scale, and fonts for better readability.",
     "version": 2,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796789340673
   },
   "hugo529100/hfs-Disk-monitor": {
     "id": "Disk-monitor",
@@ -583,7 +583,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Copy files",
     "version": 1.23,
     "source": "plugin",
-    "updatedAt": 1795760780976
+    "updatedAt": 1796869397170
   },
   "hugo529100/hfs-Disk-info-plugin": {
     "id": "Disk-info-plugin",
@@ -601,16 +601,16 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Launch executable files on the server directly from HTTP File Server version 3 (HFS 3) web interface.",
     "version": null,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "hugo529100/hfs-Fixed-folder-order": {
-    "id": "hugo529100/hfs-Fixed-folder-order",
+    "id": "Fixed-folder-order",
     "repo": "hugo529100/hfs-Fixed-folder-order",
     "author": "hugo529100",
     "description": "Folders first + DESCRIPT.ION comment tag ordering",
     "version": 2.3,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796789299357
   },
   "hugo529100/hfs-Banner-footer-plugin": {
     "id": "hugo529100/hfs-Banner-footer-plugin",
@@ -619,16 +619,16 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Displays a customizable banner and footer, with optional network-based GIF filtering.",
     "version": 2.8,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "hugo529100/hfs-Visited-filename": {
-    "id": "hugo529100/hfs-Visited-filename",
+    "id": "Visited-filename",
     "repo": "hugo529100/hfs-Visited-filename",
     "author": "hugo529100",
     "description": "Visited file indicator, episode tag and new file marker",
     "version": 1.8,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796789329123
   },
   "rejetto/download-manager": {
     "id": "download-manager",
@@ -673,7 +673,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Auto-assign icons for video, audio, image, and script/text files based on their extensions, with customizable extension lists.",
     "version": 1.1,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "rejetto/hfs-mdns": {
     "id": "rejetto/hfs-mdns",
@@ -682,7 +682,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Bonjour/mDNS discovery for HTTP and WebDAV clients",
     "version": 1,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "rejetto/windows-url-files": {
     "id": "windows-url-files",
@@ -718,7 +718,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Enhances 'Select Mode' by allowing selection via file icons. Auto-exits select mode after Cut operation, and waits for confirmation before exiting on Delete.",
     "version": 3,
     "source": "plugin",
-    "updatedAt": 1795403745783
+    "updatedAt": 1796789508360
   },
   "hugo529100/hfs-Doc-viewer": {
     "id": "Doc-viewer",
@@ -730,13 +730,13 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "updatedAt": 1796545479651
   },
   "hugo529100/hfs-Psd-support": {
-    "id": "hugo529100/hfs-Psd-support",
+    "id": "Psd-support",
     "repo": "hugo529100/hfs-Psd-support",
     "author": "hugo529100",
     "description": "PSD cached server-side support for HFS - converts PSD composite image to JPG on the fly for preview with Show and generates thumbnails",
     "version": 1.1,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796869208752
   },
   "hugo529100/hfs-Prevent-dialog-close": {
     "id": "Prevent-dialog-close",
@@ -817,7 +817,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "hfs-monitor-agent is a plugin developed for HTTP File Server version 3 (HFS 3). It is designed to work with HFS-Monitor, a Windows application for real-time monitoring.",
     "version": null,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "hugo529100/hfs-MVfiles-covers": {
     "id": "MVfiles-covers",
@@ -826,7 +826,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Complete media cover/thumbnail extraction and display system - supports video GIF/JPG thumbnails and audio cover extraction",
     "version": 9.9,
     "source": "plugin",
-    "updatedAt": 1796469453304
+    "updatedAt": 1796869398345
   },
   "hugo529100/hfs-Menu-Reorder": {
     "id": "Menu-Reorder",
@@ -851,27 +851,27 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Navigation-Optimizer",
     "author": "hugo529100",
     "description": "Navigation Optimizer: Scroll position memory + Gesture navigation for HFS",
-    "version": 2.4,
+    "version": 2.5,
     "source": "plugin",
-    "updatedAt": 1796001667321
+    "updatedAt": 1796869398304
   },
   "hugo529100/hfs-Plugins-Optimizer": {
     "id": "Plugins-Optimizer",
     "repo": "hugo529100/hfs-Plugins-Optimizer",
     "author": "hugo529100",
     "description": "GitHub-only VPN proxy + persistent cache for plugin/HFS updates, a portable plugin catalog mirror, admin-panel Installed enhancements, and a draggable visual Plugin Skill Tree.",
-    "version": 42.1,
+    "version": 42.2,
     "source": "plugin",
-    "updatedAt": 1796557946043
+    "updatedAt": 1796865606174
   },
   "hugo529100/hfs-Disable-actions": {
-    "id": "hugo529100/hfs-Disable-actions",
+    "id": "Disable-actions",
     "repo": "hugo529100/hfs-Disable-actions",
     "author": "hugo529100",
     "description": "Restrict UI for guests: lock actions until login, optionally hide scrollbar",
     "version": 1.6,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796789428734
   },
   "hugo529100/hfs-Dashboard": {
     "id": "Dashboard",
@@ -925,7 +925,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Power governor + maintainer: boosts performance via forced CPU frequency, raises idle energy-saving thresholds, mitigates low-end server degradation from memory overflow and cache/temp junk. Supports listen/schedule modes, RAMMap release, process & temp cleanup.",
     "version": 2.5,
     "source": "plugin",
-    "updatedAt": 1796457079360
+    "updatedAt": 1796612077017
   },
   "hugo529100/hfs-Notes": {
     "id": "Notes",
@@ -934,7 +934,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "A lightweight, convenient note-taking tool built into HFS with multi-tab support, real-time sync, auto-backup, pagination, TXT export, progressive loading, GIF video thumbnails, and unified temp file management.",
     "version": 6,
     "source": "plugin",
-    "updatedAt": 1796379967090
+    "updatedAt": 1796781526197
   },
   "hugo529100/hfs-Json-db": {
     "id": "Json-db",
@@ -950,9 +950,9 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Click-sounds",
     "author": "hugo529100",
     "description": "Mouse hover and click sounds",
-    "version": 1.7,
+    "version": 1.8,
     "source": "plugin",
-    "updatedAt": 1796022534041
+    "updatedAt": 1796789486734
   },
   "rejetto/hfs-local-player": {
     "id": "local-player",
@@ -973,13 +973,13 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "updatedAt": 1795365879898
   },
   "hugo529100/hfs-TIFF-Support": {
-    "id": "hugo529100/hfs-TIFF-Support",
+    "id": "TIFF-Support",
     "repo": "hugo529100/hfs-TIFF-Support",
     "author": "hugo529100",
     "description": "TIFF/TIF cached server-side support for HFS - converts TIFF to JPG on the fly for preview with Show and generates thumbnails",
     "version": 1.3,
-    "source": "catalog",
-    "updatedAt": 1796579579528
+    "source": "plugin",
+    "updatedAt": 1796869207668
   },
   "hugo529100/hfs-Stop-images-on-navigate": {
     "id": "Stop-images-on-navigate",
@@ -1049,9 +1049,9 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Plugins-Optimizer",
     "author": "hugo529100",
     "description": "GitHub-only VPN proxy + persistent cache for plugin/HFS updates, a portable plugin catalog mirror, admin-panel Installed enhancements, and a draggable visual Plugin Skill Tree.",
-    "version": 42.1,
+    "version": 42.2,
     "source": "plugin",
-    "updatedAt": 1796557946043
+    "updatedAt": 1796865606174
   },
   "Hug3O/Plugins-Optimizer": {
     "id": "Plugins-Optimizer",
@@ -1087,7 +1087,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Complete media cover/thumbnail extraction and display system - supports video GIF/JPG thumbnails and audio cover extraction",
     "version": 9.9,
     "source": "plugin",
-    "updatedAt": 1796469453304
+    "updatedAt": 1796869398345
   },
   "Hug3O/MVfiles-covers": {
     "id": "MVfiles-covers",
@@ -1123,7 +1123,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "High-efficiency Picasa-style image browser with thumbnail strip, progressive preview, and smart deferred loading.",
     "version": 9.6,
     "source": "plugin",
-    "updatedAt": 1796370794983
+    "updatedAt": 1796869397490
   },
   "Hug3O/Image-browser": {
     "id": "Image-browser",
@@ -1141,7 +1141,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "A lightweight, convenient note-taking tool built into HFS with multi-tab support, real-time sync, auto-backup, pagination, TXT export, progressive loading, GIF video thumbnails, and unified temp file management.",
     "version": 6,
     "source": "plugin",
-    "updatedAt": 1796379967090
+    "updatedAt": 1796781526197
   },
   "Hug3O/Notes": {
     "id": "Notes",
@@ -1159,7 +1159,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Music Broadcast System - Stream music from local folder",
     "version": 3,
     "source": "plugin",
-    "updatedAt": 1796459201850
+    "updatedAt": 1796869399396
   },
   "Hug3O/MusicBroadcast": {
     "id": "MusicBroadcast",
@@ -1213,7 +1213,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Retro 8-bit colour filters for images and interface, with Cyberpunk 2077 day/night palettes and a matching neon UI",
     "version": 13,
     "source": "plugin",
-    "updatedAt": 1795997329048
+    "updatedAt": 1796869397966
   },
   "Hug3O/Orange-8bit-filter": {
     "id": "Orange-8bit-filter",
@@ -1246,10 +1246,10 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "id": "unsupported-videos",
     "repo": "rejetto/unsupported-videos",
     "author": "rejetto",
-    "description": "Enable playing of video files not directly supported by the browser. Works only when you click \"show\". This can be heavy on the CPU of the server, as a real-time conversion is started, so please configure restrictions.",
-    "version": 0.4,
+    "description": "Play videos with unsupported video or audio tracks in Show. Other player plugins can also check whether audio conversion is needed. Real-time conversion uses server CPU, so please configure restrictions.",
+    "version": 1,
     "source": "plugin",
-    "updatedAt": 1796557948200
+    "updatedAt": 1796869402310
   },
   "Hotkey": {
     "id": "Hotkey",
@@ -1283,9 +1283,9 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Tiles-plus",
     "author": "hugo529100",
     "description": "Improves sorted views by showing time or extension instead of size; also remembers tile size per folder (tile mode memory merged from Hotkey; formerly Short-plus)",
-    "version": 2.2,
+    "version": 2.3,
     "source": "plugin",
-    "updatedAt": 1795705993991
+    "updatedAt": 1796789526998
   },
   "hide-console-main": {
     "id": "hide-console-main",
@@ -1357,7 +1357,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Enhances 'Select Mode' by allowing selection via file icons. Auto-exits select mode after Cut operation, and waits for confirmation before exiting on Delete.",
     "version": 3,
     "source": "plugin",
-    "updatedAt": 1795403745783
+    "updatedAt": 1796789508360
   },
   "Hug3O/Better-select": {
     "id": "Better-select",
@@ -1382,9 +1382,9 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Tiles-plus",
     "author": "hugo529100",
     "description": "Improves sorted views by showing time or extension instead of size; also remembers tile size per folder (tile mode memory merged from Hotkey; formerly Short-plus)",
-    "version": 2.2,
+    "version": 2.3,
     "source": "plugin",
-    "updatedAt": 1795705993991
+    "updatedAt": 1796789526998
   },
   "Config-clean": {
     "id": "Config-clean",
@@ -1582,7 +1582,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Clicking an icon will be like clicking \"show\" in the menu",
     "version": 1.1,
     "source": "plugin",
-    "updatedAt": 1795367270473
+    "updatedAt": 1796789473604
   },
   "cmdlink": {
     "id": "cmdlink",
@@ -1618,7 +1618,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Copy files",
     "version": 1.23,
     "source": "plugin",
-    "updatedAt": 1795760780976
+    "updatedAt": 1796869397170
   },
   "cors": {
     "id": "cors",
@@ -1753,7 +1753,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "A clean and pure music player with high-resolution audio support",
     "version": 10.1,
     "source": "plugin",
-    "updatedAt": 1796459201931
+    "updatedAt": 1796869398351
   },
   "not-simple-player": {
     "id": "not-simple-player",
@@ -1780,7 +1780,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "To modifying the HFS3 interface to make it more suitable for daily management and browsing of images and videos.",
     "version": 6.9,
     "source": "plugin",
-    "updatedAt": 1795841509606
+    "updatedAt": 1796789546974
   },
   "openid-connect": {
     "id": "openid-connect",
@@ -1825,7 +1825,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Automatically delete rotated log files older than a configurable number of days",
     "version": 1.02,
     "source": "plugin",
-    "updatedAt": 1795405137103
+    "updatedAt": 1796869397930
   },
   "quit": {
     "id": "quit",
@@ -1924,7 +1924,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Thumbnails engine. Install this and then the thumbnails plugin.",
     "version": 1.4,
     "source": "plugin",
-    "updatedAt": 1795367285783
+    "updatedAt": 1796869399836
   },
   "show-any": {
     "id": "show-any",
@@ -1933,7 +1933,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Expand file-show to support any file format supported by the browser",
     "version": 1.03,
     "source": "plugin",
-    "updatedAt": 1795367284023
+    "updatedAt": 1796789596450
   },
   "show-md": {
     "id": "show-md",
@@ -2023,7 +2023,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Show thumbnails for images in place of icons. It uses EXIF if available.",
     "version": 5,
     "source": "plugin",
-    "updatedAt": 1795367285904
+    "updatedAt": 1796869397530
   },
   "trashbin": {
     "id": "trashbin",
@@ -2059,7 +2059,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "A lightweight Video.js player for HFS with stable playlist navigation, per-video intro-skip memory, built-in FFmpeg or unsupported-videos decoding, subtitle integration, resume playback, keyboard shortcuts and mobile gestures.",
     "version": 5.52,
     "source": "plugin",
-    "updatedAt": 1796050205836
+    "updatedAt": 1796869397226
   },
   "vmware-ctrl": {
     "id": "vmware-ctrl",
@@ -2174,9 +2174,9 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Click-sounds",
     "author": "hugo529100",
     "description": "Mouse hover and click sounds",
-    "version": 1.7,
+    "version": 1.8,
     "source": "plugin",
-    "updatedAt": 1796022534041
+    "updatedAt": 1796789486734
   },
   "Hug3O/Click-sounds": {
     "id": "Click-sounds",
@@ -2189,12 +2189,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "Bmp-support": {
     "id": "Bmp-support",
-    "repo": "Hug3O/BMP-Support",
-    "author": "Hug3O",
+    "repo": "hugo529100/hfs-Bmp-support",
+    "author": "hugo529100",
     "description": "BMP cached server-side support for HFS - converts BMP to JPG on the fly for preview with Show and generates thumbnails",
     "version": 1.3,
     "source": "plugin",
-    "updatedAt": 1795365880102
+    "updatedAt": 1796869207254
   },
   "Hug3O/BMP-Support": {
     "id": "Bmp-support",
@@ -2243,12 +2243,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "Disable-actions": {
     "id": "Disable-actions",
-    "repo": "Hug3O/Disable-actions",
-    "author": "Hug3O",
+    "repo": "hugo529100/hfs-Disable-actions",
+    "author": "hugo529100",
     "description": "Restrict UI for guests: lock actions until login, optionally hide scrollbar",
     "version": 1.6,
     "source": "plugin",
-    "updatedAt": 1795365880117
+    "updatedAt": 1796789428734
   },
   "Hug3O/Disable-actions": {
     "id": "Disable-actions",
@@ -2315,12 +2315,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "Fixed-folder-order": {
     "id": "Fixed-folder-order",
-    "repo": "Hug3O/Fixed-folder-order",
-    "author": "Hug3O",
+    "repo": "hugo529100/hfs-Fixed-folder-order",
+    "author": "hugo529100",
     "description": "Folders first + DESCRIPT.ION comment tag ordering",
     "version": 2.3,
     "source": "plugin",
-    "updatedAt": 1795365880153
+    "updatedAt": 1796789299357
   },
   "Hug3O/Fixed-folder-order": {
     "id": "Fixed-folder-order",
@@ -2356,7 +2356,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Frontend UI customization plugin - Hide/show buttons, reorder menu bar, add refresh, fullscreen controls, tile size toggle, and collapse toggle.",
     "version": 3.4,
     "source": "plugin",
-    "updatedAt": 1795839850409
+    "updatedAt": 1796869397769
   },
   "Hug3O/Frontend-toggles": {
     "id": "Frontend-toggles",
@@ -2387,12 +2387,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "Hide-file": {
     "id": "Hide-file",
-    "repo": "Hug3O/Hide-files",
-    "author": "Hug3O",
+    "repo": "hugo529100/hfs-Hide-file",
+    "author": "hugo529100",
     "description": "Hide specified files and folders from the file list. Supports wildcard patterns for flexible matching.",
     "version": 1,
     "source": "plugin",
-    "updatedAt": 1795365880185
+    "updatedAt": 1796789430142
   },
   "Hug3O/Hide-files": {
     "id": "Hide-file",
@@ -2426,9 +2426,9 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-Navigation-Optimizer",
     "author": "hugo529100",
     "description": "Navigation Optimizer: Scroll position memory + Gesture navigation for HFS",
-    "version": 2.4,
+    "version": 2.5,
     "source": "plugin",
-    "updatedAt": 1796001667321
+    "updatedAt": 1796869398304
   },
   "Hug3O/Navigation-Optimizer": {
     "id": "Navigation-Optimizer",
@@ -2459,12 +2459,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "Page-scale-custom": {
     "id": "Page-scale-custom",
-    "repo": "Hug3O/Page-scale-custom",
-    "author": "Hug3O",
+    "repo": "hugo529100/hfs-Page-scale-custom",
+    "author": "hugo529100",
     "description": "Accessibility helper that lets users customize max-width, zoom scale, and fonts for better readability.",
     "version": 2,
     "source": "plugin",
-    "updatedAt": 1795365880220
+    "updatedAt": 1796789340673
   },
   "Hug3O/Page-scale-custom": {
     "id": "Page-scale-custom",
@@ -2477,12 +2477,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "Psd-support": {
     "id": "Psd-support",
-    "repo": "Hug3O/PSD-Support",
-    "author": "Hug3O",
+    "repo": "hugo529100/hfs-Psd-support",
+    "author": "hugo529100",
     "description": "PSD cached server-side support for HFS - converts PSD composite image to JPG on the fly for preview with Show and generates thumbnails",
     "version": 1.1,
     "source": "plugin",
-    "updatedAt": 1795365880224
+    "updatedAt": 1796869208752
   },
   "Hug3O/PSD-Support": {
     "id": "Psd-support",
@@ -2581,7 +2581,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Disable forced color adjustment for Admin Panel and frontend",
     "version": 1,
     "source": "plugin",
-    "updatedAt": 1795591259624
+    "updatedAt": 1796869397509
   },
   "Hug3O/HighContrastDisable": {
     "id": "HighContrastDisable",
@@ -2594,12 +2594,12 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
   },
   "P2P-remote-ctrl": {
     "id": "P2P-remote-ctrl",
-    "repo": "hugo529100/P2P-remote-ctrl",
+    "repo": "hugo529100/hfs-P2P-remote-ctrl",
     "author": "hugo529100",
     "description": "P2P remote control plugin (one-way control, mobile devices control desktop devices)",
     "version": 2,
     "source": "plugin",
-    "updatedAt": 1795582898447
+    "updatedAt": 1796788510117
   },
   "Hug3O/P2P-remote-ctrl": {
     "id": "P2P-remote-ctrl",
@@ -2851,7 +2851,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Music Broadcast System - Stream music from local folder",
     "version": 3,
     "source": "plugin",
-    "updatedAt": 1796459201850
+    "updatedAt": 1796869399396
   },
   "hfs-other-plugins/better-thumbnails": {
     "id": "better-thumbnails",
@@ -2959,7 +2959,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Freezes listings of very big folders and serves them page by page, lazily. The first visit starts building the frozen list; the next visit opens instantly.",
     "version": 10.3,
     "source": "plugin",
-    "updatedAt": 1796476150217
+    "updatedAt": 1796870144424
   },
   "antibrute": {
     "id": "antibrute",
@@ -3040,7 +3040,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Power governor + maintainer: boosts performance via forced CPU frequency, raises idle energy-saving thresholds, mitigates low-end server degradation from memory overflow and cache/temp junk. Supports listen/schedule modes, RAMMap release, process & temp cleanup.",
     "version": 2.5,
     "source": "plugin",
-    "updatedAt": 1796457079360
+    "updatedAt": 1796612077017
   },
   "Restart-Server": {
     "id": "Restart-Server",
@@ -3112,7 +3112,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Cross-device cut/copy clipboard sync for HFS 3. Accounts are isolated and guests rejected. Server-side paste claiming prevents duplicates, and affected pages update lists in place. Copy sync needs copy-files; large cross-disk pastes use SafeMove/FastMove when available.",
     "version": 2.9,
     "source": "plugin",
-    "updatedAt": 1796191200435
+    "updatedAt": 1796869397765
   },
   "hugo529100/hfs-Clipboard-Sync": {
     "id": "Clipboard-Sync",
@@ -3121,7 +3121,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Cross-device cut/copy clipboard sync for HFS 3. Accounts are isolated and guests rejected. Server-side paste claiming prevents duplicates, and affected pages update lists in place. Copy sync needs copy-files; large cross-disk pastes use SafeMove/FastMove when available.",
     "version": 2.9,
     "source": "plugin",
-    "updatedAt": 1796191200435
+    "updatedAt": 1796869397765
   },
   "hugo529100/hfs-Lazyloading": {
     "id": "Lazyloading",
@@ -3247,7 +3247,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Adds a 'Reboot Computer' button and daily reboot schedules to the admin logout page. One click asks for confirmation and then reboots the whole Windows machine immediately through shutdown.exe.",
     "version": 4.2,
     "source": "plugin",
-    "updatedAt": 1795588510296
+    "updatedAt": 1796869398791
   },
   "hugo529100/hfs-Reboot-Computer": {
     "id": "Reboot-Computer",
@@ -3256,7 +3256,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Adds a 'Reboot Computer' button and daily reboot schedules to the admin logout page. One click asks for confirmation and then reboots the whole Windows machine immediately through shutdown.exe.",
     "version": 4.2,
     "source": "plugin",
-    "updatedAt": 1795588510296
+    "updatedAt": 1796869398791
   },
   "hugo529100/hfs-Cache-cleaner-plugin": {
     "id": "hugo529100/hfs-Cache-cleaner-plugin",
@@ -3265,7 +3265,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Adds a cache cleaner button to user panel to clear IndexedDB, Blob URLs and Cache Storage",
     "version": 3,
     "source": "catalog",
-    "updatedAt": 1796579579528
+    "updatedAt": 1796865660414
   },
   "hugo529100/hfs-HighContrastDisable": {
     "id": "HighContrastDisable",
@@ -3274,7 +3274,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Disable forced color adjustment for Admin Panel and frontend",
     "version": 1,
     "source": "plugin",
-    "updatedAt": 1795591259624
+    "updatedAt": 1796869397509
   },
   "hugo529100/hfs-Prevent-disk-sleep": {
     "id": "Prevent-disk-sleep",
@@ -3388,19 +3388,19 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "id": "SafeMove",
     "repo": "hugo529100/hfs-SafeMove",
     "author": "hugo529100",
-    "description": "SafeMove: account-isolated, resumable migration of large files across volumes. Queues large HFS move/copy jobs with configurable parallelism (one at a time by default), throttling and size-or-hash verification (size by default), visible only to the owning account; same-disk and small operations stay native.",
-    "version": 2.6,
+    "description": "SafeMove: account-isolated, resumable migration of large files and folders across volumes. Queues HFS move/copy jobs with configurable parallelism (one at a time by default), throttling and size-or-hash verification (size by default), visible only to the owning account; same-disk and small operations stay native.",
+    "version": 2.91,
     "source": "plugin",
-    "updatedAt": 1796193463769
+    "updatedAt": 1796869399572
   },
   "hugo529100/hfs-SafeMove": {
     "id": "SafeMove",
     "repo": "hugo529100/hfs-SafeMove",
     "author": "hugo529100",
-    "description": "SafeMove: account-isolated, resumable migration of large files across volumes. Queues large HFS move/copy jobs with configurable parallelism (one at a time by default), throttling and size-or-hash verification (size by default), visible only to the owning account; same-disk and small operations stay native.",
-    "version": 2.6,
+    "description": "SafeMove: account-isolated, resumable migration of large files and folders across volumes. Queues HFS move/copy jobs with configurable parallelism (one at a time by default), throttling and size-or-hash verification (size by default), visible only to the owning account; same-disk and small operations stay native.",
+    "version": 2.91,
     "source": "plugin",
-    "updatedAt": 1796193463769
+    "updatedAt": 1796869399572
   },
   "Page-Tag-Record": {
     "id": "Page-Tag-Record",
@@ -3409,7 +3409,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Remembers one page per folder for each account, so you can continue where you left off.",
     "version": 2.6,
     "source": "plugin",
-    "updatedAt": 1796012031961
+    "updatedAt": 1796788958146
   },
   "hugo529100/hfs-Page-Tag-Record": {
     "id": "Page-Tag-Record",
@@ -3418,7 +3418,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Remembers one page per folder for each account, so you can continue where you left off.",
     "version": 2.6,
     "source": "plugin",
-    "updatedAt": 1796012031961
+    "updatedAt": 1796788958146
   },
   "hugo529100/hfs-Haptic-feedback": {
     "id": "Click-vibration",
@@ -3436,7 +3436,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Haptic vibration for taps, menus, toasts and going up a folder on touch devices (no effect on Apple/iOS: no Vibration API)",
     "version": 1.4,
     "source": "plugin",
-    "updatedAt": 1796009171942
+    "updatedAt": 1796789487243
   },
   "hugo529100/hfs-Click-vibration": {
     "id": "Click-vibration",
@@ -3445,7 +3445,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "Haptic vibration for taps, menus, toasts and going up a folder on touch devices (no effect on Apple/iOS: no Vibration API)",
     "version": 1.4,
     "source": "plugin",
-    "updatedAt": 1796009171942
+    "updatedAt": 1796789487243
   },
   "AirPlayBridge": {
     "id": "AirPlayBridge",
@@ -3454,7 +3454,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "AirPlay to DLNA bridge for HFS MusicBroadcast; optional ICY song metadata",
     "version": 1.8,
     "source": "plugin",
-    "updatedAt": 1796557147205
+    "updatedAt": 1796865607898
   },
   "hugo529100/hfs-AirPlayBridge": {
     "id": "AirPlayBridge",
@@ -3463,7 +3463,7 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "description": "AirPlay to DLNA bridge for HFS MusicBroadcast; optional ICY song metadata",
     "version": 1.8,
     "source": "plugin",
-    "updatedAt": 1796557147205
+    "updatedAt": 1796865607898
   },
   "retro-emulator": {
     "id": "retro-emulator",
@@ -3497,35 +3497,71 @@ window.PLUGINS_OPTIMIZER_DESCRIPTIONS = {
     "repo": "hugo529100/hfs-CloudMusics",
     "author": "hugo529100",
     "description": "CloudMusics: link QQ Music, NetEase Cloud Music, Kugou, Bilibili and Ximalaya accounts from the user panel and mirror their playlists/albums into native HFS folders with on-demand audio caching.",
-    "version": 3.69,
+    "version": 3.7,
     "source": "plugin",
-    "updatedAt": 1796557948022
+    "updatedAt": 1796869599800
   },
   "hugo529100/hfs-CloudMusics": {
     "id": "CloudMusics",
     "repo": "hugo529100/hfs-CloudMusics",
     "author": "hugo529100",
     "description": "CloudMusics: link QQ Music, NetEase Cloud Music, Kugou, Bilibili and Ximalaya accounts from the user panel and mirror their playlists/albums into native HFS folders with on-demand audio caching.",
-    "version": 3.69,
+    "version": 3.7,
     "source": "plugin",
-    "updatedAt": 1796557948022
+    "updatedAt": 1796869599800
   },
   "VU-DB-Meter": {
     "id": "VU-DB-Meter",
     "repo": "hugo529100/hfs-VU-DB-Meter",
     "author": "hugo529100",
     "description": "Analog VU and dB meters for Musicplayer and MusicBroadcast, with single-head layouts for the Radio panel",
-    "version": 8.2,
+    "version": 8.7,
     "source": "plugin",
-    "updatedAt": 1796568213260
+    "updatedAt": 1796790551450
   },
   "hugo529100/hfs-VU-DB-Meter": {
     "id": "VU-DB-Meter",
     "repo": "hugo529100/hfs-VU-DB-Meter",
     "author": "hugo529100",
     "description": "Analog VU and dB meters for Musicplayer and MusicBroadcast, with single-head layouts for the Radio panel",
-    "version": 8.2,
+    "version": 8.7,
     "source": "plugin",
-    "updatedAt": 1796568213260
+    "updatedAt": 1796790551450
+  },
+  "TIFF-Support": {
+    "id": "TIFF-Support",
+    "repo": "hugo529100/hfs-TIFF-Support",
+    "author": "hugo529100",
+    "description": "TIFF/TIF cached server-side support for HFS - converts TIFF to JPG on the fly for preview with Show and generates thumbnails",
+    "version": 1.3,
+    "source": "plugin",
+    "updatedAt": 1796869207668
+  },
+  "hugo529100/hfs-P2P-remote-ctrl": {
+    "id": "P2P-remote-ctrl",
+    "repo": "hugo529100/hfs-P2P-remote-ctrl",
+    "author": "hugo529100",
+    "description": "P2P remote control plugin (one-way control, mobile devices control desktop devices)",
+    "version": 2,
+    "source": "plugin",
+    "updatedAt": 1796788510117
+  },
+  "Visited-filename": {
+    "id": "Visited-filename",
+    "repo": "hugo529100/hfs-Visited-filename",
+    "author": "hugo529100",
+    "description": "Visited file indicator, episode tag and new file marker",
+    "version": 1.8,
+    "source": "plugin",
+    "updatedAt": 1796789329123
+  },
+  "Rightclick-menu": {
+    "id": "Rightclick-menu",
+    "repo": "hugo529100/hfs-Rightclick-menu",
+    "author": "hugo529100",
+    "description": "Replaces the browser's context menu with the HFS file menu, based on VenB304 and fix. Added support for Chinese and special characters. Hides the per-entry menu buttons on desktop and mobile; long press still works on touch devices.",
+    "version": 1.7,
+    "source": "plugin",
+    "updatedAt": 1796870185798
   }
 };
