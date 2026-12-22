@@ -118,6 +118,8 @@
         descPanels: new Map(),
         descPinned: false,
         treeViewTimer: null,
+        treeWindowKey: '',
+        treeWindowFrame: 0,
         viewOrientation: treeOrientation(),
     }
 
@@ -639,7 +641,62 @@
         }).catch(e => toast('Tree load failed: ' + e.message, 'error'))
     }
 
+    function closeTreeOptimizerSettings() {
+        const overlay = state.skillPanel?.querySelector('.opt-tree-settings-overlay')
+        const panel = state.panel
+        if (!overlay) return
+        if (panel) {
+            delete panel.dataset.inTreeSettings
+            panel.classList.remove('opt-tree-settings-panel')
+            panel.style.display = 'none'
+            if (state.root && state.tabsRoot?.parentElement === state.root) {
+                if (state.tabsRoot.nextSibling) state.root.insertBefore(panel, state.tabsRoot.nextSibling)
+                else state.root.appendChild(panel)
+            }
+        }
+        overlay.remove()
+    }
+
+    function openTreeOptimizerSettings() {
+        const list = findTablist()
+        if (!list) return
+        ensurePanel(list)
+        const panel = state.panel
+        const skillPanel = state.skillPanel
+        if (!panel || !skillPanel) return
+        closeTreeOptimizerSettings()
+        const overlay = document.createElement('div')
+        overlay.className = 'opt-tree-settings-overlay'
+        const box = document.createElement('div')
+        box.className = 'opt-tree-settings-box'
+        const bar = document.createElement('div')
+        bar.className = 'opt-tree-settings-bar'
+        const title = document.createElement('strong')
+        title.textContent = 'Optimizer settings'
+        const close = document.createElement('button')
+        close.type = 'button'
+        close.className = 'opt-tree-settings-close'
+        close.textContent = '×'
+        close.title = 'Close settings'
+        close.addEventListener('click', closeTreeOptimizerSettings)
+        bar.append(title, close)
+        box.append(bar, panel)
+        overlay.appendChild(box)
+        overlay.addEventListener('click', ev => { if (ev.target === overlay) closeTreeOptimizerSettings() })
+        panel.dataset.inTreeSettings = '1'
+        panel.classList.add('opt-tree-settings-panel')
+        panel.style.display = 'block'
+        skillPanel.appendChild(overlay)
+        refreshStatus().catch(() => {})
+    }
+
+    function toggleTreeOptimizerSettings() {
+        if (state.skillPanel?.querySelector('.opt-tree-settings-overlay')) closeTreeOptimizerSettings()
+        else openTreeOptimizerSettings()
+    }
+
     function deactivateSkillTab() {
+        closeTreeOptimizerSettings()
         state.skillActive = false
         clearPluginTreePageRoute()
         updateSidebarActive()
@@ -761,7 +818,9 @@
         if (!tabsRoot || !root) return
         state.tabsRoot = tabsRoot
         state.root = root
-        if (state.panel && state.panel.isConnected && state.panel.parentElement === root) {
+        if (state.panel && state.panel.isConnected
+            && (state.panel.parentElement === root || state.panel.dataset.inTreeSettings === '1')) {
+            if (state.panel.dataset.inTreeSettings === '1') return
             if (tabsRoot.nextSibling !== state.panel) root.insertBefore(state.panel, tabsRoot.nextSibling)
             if (!state.active) state.panel.style.display = 'none'
             return
@@ -1627,12 +1686,13 @@
                     <div class="skill-sub" data-skill-sub>Loading...</div>
                 </div>
                 <div class="skill-actions">
+                    <button type="button" class="opt-btn skill-optimizer-settings-btn" data-skill-optimizer-settings title="Optimizer settings">Settings</button>
                     <button type="button" class="opt-btn" data-skill-add-trunk>+ Trunk</button>
                     <button type="button" class="opt-btn" data-skill-reset title="Reset custom positions to the HFS3 sequence layout">Reset</button>
                     <button type="button" class="opt-btn" data-skill-restore title="Restore the latest saved layout (Save default or before last Reset); right-click for other snapshots">Restore</button>
-                    <button type="button" class="opt-btn" data-skill-freeze>Save default</button>
+                    <button type="button" class="opt-btn" data-skill-freeze>Save</button>
                     <button type="button" class="opt-btn opt-refresh-btn" data-skill-refresh title="Refresh PluginTree content" aria-label="Refresh PluginTree">Refresh</button>
-                    <button type="button" class="opt-btn" data-skill-fullscreen title="Enter fullscreen Skill Tree" aria-label="Fullscreen">Fullscreen</button>
+                    <button type="button" class="opt-btn" data-skill-fullscreen title="Enter fullscreen Skill Tree" aria-label="Fullscreen">&#x26F6;&#xFE0E;</button>
                 </div>
             </div>
             <div class="skill-viewport" data-skill-viewport>
@@ -1680,6 +1740,7 @@
                 if (fn) Promise.resolve().then(fn)
                 return
             }
+            if (b.dataset.skillOptimizerSettings !== undefined) { toggleTreeOptimizerSettings(); return }
             if (b.dataset.skillRefresh !== undefined) { loadTree(true).catch(e => toast('Tree refresh failed: ' + e.message, 'error')); return }
             if (b.dataset.skillFit !== undefined) { fitTree(); return }
             if (b.dataset.skillReset !== undefined) { resetTreeLayout(); return }
@@ -2011,8 +2072,10 @@
             for (const row of data?.list || []) {
                 if (!row) continue
                 if (row.downgrade === true) continue
-                if (row.installedVersion != null && row.version != null
-                    && comparePluginVersions(row.installedVersion, row.version) > 0) continue
+                const onlineVersion = row.version == null ? '' : String(row.version).trim()
+                if (!onlineVersion) continue
+                if (row.installedVersion != null
+                    && comparePluginVersions(onlineVersion, row.installedVersion) <= 0) continue
                 if (row.id) updates.add(pluginMatchKey(row.id))
                 if (row.repo) updates.add(pluginMatchKey(row.repo))
             }
@@ -2547,12 +2610,50 @@
         state.treeZoom = Math.round((Number(state.treeZoom) || 1) * 100) / 100
     }
 
+    function treeWindowRect(padding = 280) {
+        const viewport = state.skillPanel?.querySelector('[data-skill-viewport]')
+        if (!viewport) return null
+        const width = viewport.clientWidth
+        const height = viewport.clientHeight
+        if (!width || !height) return null
+        const zoom = Number(state.treeZoom) || 1
+        const left = -state.treePan.x / zoom - padding
+        const top = -state.treePan.y / zoom - padding
+        return {
+            left,
+            top,
+            right: left + width / zoom + padding * 2,
+            bottom: top + height / zoom + padding * 2,
+        }
+    }
+
+    function treeWindowKey(rect) {
+        if (!rect) return ''
+        return [rect.left, rect.top, rect.right, rect.bottom]
+            .map(value => Math.floor(value / 160)).join(':')
+    }
+
+    function scheduleTreeWindowRender() {
+        if (state.treeWindowFrame) return
+        state.treeWindowFrame = requestAnimationFrame(() => {
+            state.treeWindowFrame = 0
+            if (!state.tree || !state.skillPanel) return
+            if (state.skillPanel.querySelector('[data-skill-viewport].panning, .skill-node.dragging')) return
+            if (state.pinching) return
+            const rect = treeWindowRect()
+            if (!rect || treeWindowKey(rect) === state.treeWindowKey) return
+            renderTree()
+        })
+    }
+
     function applyWorldTransform() {
         const world = state.skillPanel?.querySelector('[data-skill-world]')
         if (!world) return
         world.style.transform = `translate(${state.treePan.x}px, ${state.treePan.y}px) scale(${state.treeZoom})`
+        if (state.skillPanel) state.skillPanel.classList.toggle('tree-low-detail', state.treeZoom < .55)
         if (!state.pinching) updateInlinePanelScale()
         saveTreeViewSoon()
+        scheduleTreeWindowRender()
     }
 
     function scheduleWorldTransform() {
@@ -2793,12 +2894,34 @@
     function updateConnectors() {
         const svg = state.skillPanel?.querySelector('[data-skill-links]')
         if (!svg || !state.layout) return
-        const paths = []
-        const seenPaths = new Set()
-        const pushPath = d => {
-            if (seenPaths.has(d)) return
-            seenPaths.add(d)
-            paths.push(`<path d="${d}"/>`)
+        const horizontal = new Map()
+        const vertical = new Map()
+        const diagonals = new Map()
+        const round = n => Math.round(n * 100) / 100
+        const addH = (x1, x2, y) => {
+            if (!Number.isFinite(x1) || !Number.isFinite(x2) || !Number.isFinite(y)) return
+            if (x1 > x2) [x1, x2] = [x2, x1]
+            if (Math.abs(x2 - x1) < .5) return
+            const key = round(y)
+            if (!horizontal.has(key)) horizontal.set(key, [])
+            horizontal.get(key).push([x1, x2])
+        }
+        const addV = (x, y1, y2) => {
+            if (!Number.isFinite(x) || !Number.isFinite(y1) || !Number.isFinite(y2)) return
+            if (y1 > y2) [y1, y2] = [y2, y1]
+            if (Math.abs(y2 - y1) < .5) return
+            const key = round(x)
+            if (!vertical.has(key)) vertical.set(key, [])
+            vertical.get(key).push([y1, y2])
+        }
+        const addDiagonal = (x1, y1, x2, y2) => {
+            if (![x1, y1, x2, y2].every(Number.isFinite)) return
+            if (x1 > x2 || (x1 === x2 && y1 > y2)) {
+                ;[x1, x2] = [x2, x1]
+                ;[y1, y2] = [y2, y1]
+            }
+            const key = [x1, y1, x2, y2].map(round).join(',')
+            diagonals.set(key, [round(x1), round(y1), round(x2), round(y2)])
         }
         const add = (a, b) => {
             if (!a || !b) return
@@ -2807,27 +2930,26 @@
             const dx = x2 - x1
             const dy = y2 - y1
             if (Math.abs(dy) < 1) {
-                pushPath(`M ${x1} ${y1} H ${x2}`)
+                addH(x1, x2, y1)
             } else if (Math.abs(dx) < 1) {
-                pushPath(`M ${x1} ${y1} V ${y2}`)
+                addV(x1, y1, y2)
             } else {
-                // Horizontal -> 45 degrees chamfer -> vertical at the left stub ->
-                // final horizontal segment into the child card.
                 const stub = Math.min(14, Math.abs(dx))
                 const targetX = x2 - Math.sign(dx) * stub
                 const routeDx = targetX - x1
                 const d = Math.min(40, Math.abs(routeDx) / 2, Math.abs(dy))
                 const sx = targetX - Math.sign(routeDx) * d
                 const sy = y1 + Math.sign(dy) * d
-                pushPath(`M ${x1} ${y1} H ${sx} L ${targetX} ${sy} V ${y2} H ${x2}`)
+                addH(x1, sx, y1)
+                addDiagonal(sx, y1, targetX, sy)
+                addV(targetX, sy, y2)
+                addH(targetX, x2, y2)
             }
         }
         const addDown = (a, b) => {
             if (!a || !b) return
-            // Vertical spine sits just right of the power switch (about 44px
-            // from the card's left edge). The card masks the hidden part.
             const x = b.x + 44
-            pushPath(`M ${x} ${a.y + a.h} V ${b.y}`)
+            addV(x, a.y + a.h, b.y)
         }
         const addChildCategory = (a, b) => {
             if (!a || !b) return
@@ -2837,15 +2959,15 @@
             const dx = x2 - x1
             const dy = b.y - y1
             if (Math.abs(dx) < 1) {
-                pushPath(`M ${x1} ${y1} V ${b.y}`)
+                addV(x1, y1, b.y)
                 return
             }
-            // Match the parent-level connector: horizontal, a small 45 degrees
-            // chamfer, then vertical into the child category.
             const d = Math.min(24, Math.abs(dx) / 2, Math.abs(dy))
             const sx = x2 - Math.sign(dx) * d
             const sy = y1 + Math.sign(dy) * d
-            pushPath(`M ${x1} ${y1} H ${sx} L ${x2} ${sy} V ${b.y}`)
+            addH(x1, sx, y1)
+            addDiagonal(sx, y1, x2, sy)
+            addV(x2, sy, b.y)
         }
 
         for (const root of state.tree.roots || []) {
@@ -2877,7 +2999,37 @@
                 addDown(m, state.layout['plugin:' + id])
             }
         }
-        svg.innerHTML = paths.join('')
+        const commands = []
+        const mergeAxis = (map, horizontalAxis) => {
+            for (const [axis, list] of map) {
+                list.sort((a, b) => a[0] - b[0])
+                let start = list[0][0]
+                let end = list[0][1]
+                const flush = () => {
+                    const a = round(start)
+                    const b = round(end)
+                    const fixed = round(axis)
+                    commands.push(horizontalAxis
+                        ? `M ${a} ${fixed} H ${b}`
+                        : `M ${fixed} ${a} V ${b}`)
+                }
+                for (let i = 1; i < list.length; i++) {
+                    const [from, to] = list[i]
+                    if (from <= end + .5) end = Math.max(end, to)
+                    else {
+                        flush()
+                        start = from
+                        end = to
+                    }
+                }
+                flush()
+            }
+        }
+        mergeAxis(horizontal, true)
+        mergeAxis(vertical, false)
+        for (const [x1, y1, x2, y2] of diagonals.values())
+            commands.push(`M ${x1} ${y1} L ${x2} ${y2}`)
+        svg.innerHTML = commands.length ? `<path d="${commands.join(' ')}"/>` : ''
     }
 
     function renderTree() {
@@ -2888,6 +3040,19 @@
         const layout = computeTreeLayout()
         state.layout = layout
         const nodes = Object.values(layout)
+        const windowRect = treeWindowRect()
+        state.treeWindowKey = treeWindowKey(windowRect)
+        const pinnedKeys = new Set()
+        for (const id of state.settingsPanels?.keys?.() || []) pinnedKeys.add('plugin:' + id)
+        for (const id of state.descPanels?.keys?.() || []) pinnedKeys.add('plugin:' + id)
+        if (state.outputId) pinnedKeys.add('plugin:' + state.outputId)
+        const inWindow = item => {
+            if (!item) return false
+            if (pinnedKeys.has(item.key)) return true
+            if (!windowRect) return true
+            return item.x < windowRect.right && item.x + item.w > windowRect.left
+                && item.y < windowRect.bottom && item.y + item.h > windowRect.top
+        }
         const maxX = Math.max(900, ...nodes.map(n => n.x + n.w + 80))
         const maxY = Math.max(600, ...nodes.map(n => n.y + n.h + 100))
         world.innerHTML = ''
@@ -2900,31 +3065,32 @@
         svg.setAttribute('height', maxY)
         world.appendChild(svg)
 
+        const appendTreeNode = key => {
+            const item = layout[key]
+            if (inWindow(item)) world.appendChild(makeTreeNode(item))
+        }
+        const appendPluginNode = key => {
+            const item = layout[key]
+            if (inWindow(item)) world.appendChild(makePluginNode(item))
+        }
         for (const root of state.tree.roots || []) {
-            world.appendChild(makeTreeNode(layout['root:' + root.id]))
+            appendTreeNode('root:' + root.id)
             for (const id of [...(root.plugins || [])].sort((a, b) => {
                 const sa = state.installed.get(a)?.started ? 0 : 1
                 const sb = state.installed.get(b)?.started ? 0 : 1
                 return sa - sb
             })) {
-                const item = layout['plugin:' + id]
-                if (item) world.appendChild(makePluginNode(item))
+                appendPluginNode('plugin:' + id)
             }
             for (const main of state.tree.mains || []) {
                 if (main.root !== root.id) continue
-                world.appendChild(makeTreeNode(layout['main:' + main.id]))
+                appendTreeNode('main:' + main.id)
                 for (const cat of state.tree.categories || []) {
                     if (cat.main !== main.id) continue
-                    world.appendChild(makeTreeNode(layout['cat:' + cat.id]))
-                    for (const id of categorySections(cat).visible) {
-                        const item = layout['plugin:' + id]
-                        if (item) world.appendChild(makePluginNode(item))
-                    }
+                    appendTreeNode('cat:' + cat.id)
+                    for (const id of categorySections(cat).visible) appendPluginNode('plugin:' + id)
                 }
-                for (const id of mainSections(main).visible) {
-                    const item = layout['plugin:' + id]
-                    if (item) world.appendChild(makePluginNode(item))
-                }
+                for (const id of mainSections(main).visible) appendPluginNode('plugin:' + id)
             }
         }
         dockInlinePanels()
@@ -4397,7 +4563,7 @@
         const hasStorage = window.__OPTIMIZER_HAS_TREE__ === true || positionCount > 0
         if (!hasStorage) return
         try { localStorage.setItem(LAYOUT_NOTICE_KEY, version) } catch {}
-        toast('PluginTree updated to v' + version + '. Load the saved layout once to refresh positions.', undefined, 20000, {
+        toast('PluginTree updated to v' + version + '. Load the saved layout once to refresh positions.', undefined, 6000, {
             label: 'Restore',
             onClick: restoreLayoutFromNotice,
         })
@@ -5642,7 +5808,7 @@
         document.body.classList.toggle('skill-fullscreen-active', on)
         const btn = panel.querySelector('[data-skill-fullscreen]')
         if (btn) {
-            btn.textContent = 'Fullscreen'
+            btn.textContent = '\u26F6\uFE0E'
             btn.title = on ? 'Exit fullscreen Skill Tree' : 'Enter fullscreen Skill Tree'
             btn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen')
         }
@@ -6391,10 +6557,35 @@
         return wrap
     }
 
+    function pluginActionDescriptors(id, values) {
+        if (!id || typeof HFS === 'undefined' || typeof HFS.emit !== 'function') return []
+        let output
+        try {
+            output = HFS.emit('pluginsOptimizerActions:' + id, { values })
+        } catch (e) {
+            debugError('plugin action event failed', e)
+            return []
+        }
+        const actions = []
+        const add = item => {
+            if (!item) return
+            if (Array.isArray(item)) { item.forEach(add); return }
+            if (typeof item !== 'object' || typeof item.label !== 'string' || !item.label.trim()
+                || typeof item.run !== 'function') return
+            actions.push(item)
+        }
+        if (Array.isArray(output)) output.forEach(add)
+        return actions
+    }
+
     function renderConfigForm(id, row, fields, values, panel) {
         const body = panel?.body
         if (!body) return
         body.innerHTML = ''
+        const pluginActionsHost = document.createElement('div')
+        pluginActionsHost.className = 'skill-plugin-actions'
+        pluginActionsHost.hidden = true
+        body.appendChild(pluginActionsHost)
         const tabKey = Object.keys(fields).find(k => /^config_?tab$/i.test(k)
             || (fields[k]?.type === 'select' && (/configuration category/i.test(fields[k]?.label || '')
                 || /select a category to view/i.test(fields[k]?.helperText || ''))))
@@ -6566,6 +6757,50 @@
                 values[input.dataset.key] = readInputValue(input)
             return values
         }
+        const pluginActionValues = () => {
+            const config = {}
+            for (const key of Object.keys(fields)) {
+                if (values[key] !== undefined) config[key] = values[key]
+            }
+            return config
+        }
+        const renderPluginActions = () => {
+            pluginActionsHost.innerHTML = ''
+            const actions = row ? pluginActionDescriptors(id, pluginActionValues()) : []
+            pluginActionsHost.hidden = !actions.length
+            if (!actions.length) return 0
+            const title = document.createElement('div')
+            title.className = 'skill-plugin-actions-title'
+            title.textContent = 'Plugin actions'
+            pluginActionsHost.appendChild(title)
+            for (const action of actions) {
+                const btn = document.createElement('button')
+                btn.type = 'button'
+                btn.className = 'opt-btn' + (action.primary ? ' opt-primary' : '')
+                btn.textContent = action.label
+                btn.title = action.title || action.label
+                if (action.id) btn.dataset.pluginAction = action.id
+                btn.addEventListener('click', async ev => {
+                    ev.stopPropagation()
+                    if (btn.disabled) return
+                    btn.disabled = true
+                    try {
+                        if (action.confirm) {
+                            // Plugins-Optimizer's own small confirm box: transparent overlay, no page mask.
+                            const ok = await uiConfirm(String(action.confirm), action.confirmLabel || 'Confirm')
+                            if (!ok) return
+                        }
+                        await action.run(pluginActionValues())
+                    } catch (e) {
+                        toast('Plugin action failed: ' + (e?.message || e), 'error', 7000)
+                    } finally {
+                        btn.disabled = false
+                    }
+                })
+                pluginActionsHost.appendChild(btn)
+            }
+            return actions.length
+        }
         const updateVisibility = () => {
             valuesFromInputs()
             const visibleBlocks = []
@@ -6578,7 +6813,8 @@
             for (const block of visibleBlocks) {
                 block.classList.toggle('field-sep', block !== visibleBlocks[visibleBlocks.length - 1])
             }
-            empty.hidden = !!(visibleBlocks.length || tabs.length)
+            const actionCount = renderPluginActions()
+            empty.hidden = !!(visibleBlocks.length || tabs.length || actionCount)
         }
         updateVisibility()
         const saveBtn = panel?.save
@@ -6752,7 +6988,7 @@
         const style = document.createElement('style')
         style.id = 'optimizer-css'
         style.textContent = `
-            .opt-tab { display: inline-flex !important; align-items: center; gap: 6px; }
+            .opt-tab { display: none !important; }
             .opt-refresh-btn { white-space: nowrap; }
             .opt-tab svg { width: 18px; height: 18px; }
             .opt-toolbar-btn { position: relative !important; width: 28px; height: 28px; padding: 4px; }
@@ -6790,7 +7026,7 @@
             .opt-hint code { font-size: .72rem; }
             .opt-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
             .opt-stats { font-size: .76rem; opacity: .78; margin-top: 8px; line-height: 1.4; }
-            .opt-btn { border: 1px solid rgba(127,127,127,.45); background: rgba(127,127,127,.12); color: inherit; border-radius: 6px; padding: 5px 10px; font: inherit; font-size: .78rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+            .opt-btn { border: 1px solid rgba(127,127,127,.45); background: rgba(127,127,127,.12); color: inherit; border-radius: 6px; padding: 5px 10px; font: inherit; font-size: .78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 5px; }
             .opt-btn:hover { border-color: #ff9800; }
             .opt-btn:disabled { opacity: .45; cursor: default; }
             .opt-primary { background: #ff9800; border-color: #ff9800; color: #171717; font-weight: 600; }
@@ -6886,6 +7122,13 @@
             .skill-head { flex: 0 0 auto; width: 100%; max-width: 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
             .skill-titlebar { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex-wrap: wrap; }
             .skill-title { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+            .skill-optimizer-settings-btn { flex: 0 0 auto; }
+            .opt-tree-settings-overlay { position: absolute; inset: 0; z-index: 100003; display: flex; align-items: stretch; justify-content: center; padding: 8px; background: rgba(0,0,0,.55); box-sizing: border-box; }
+            .opt-tree-settings-box { display: flex; flex-direction: column; width: min(1100px, 100%); height: 100%; min-height: 0; overflow: hidden; border: 1px solid var(--active-grid-contrast, rgba(127,127,127,.45)); border-radius: 8px; background: var(--active-bg, #1e1e1e); }
+            .opt-tree-settings-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--active-grid-contrast, rgba(127,127,127,.3)); }
+            .opt-tree-settings-bar strong { font-size: .84rem; }
+            .opt-tree-settings-close { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--active-comment-contrast, #aaa); font-size: 18px; line-height: 1; cursor: pointer; }
+            .skill-panel .opt-tree-settings-panel { flex: 1 1 auto; width: 100%; max-width: 100%; min-height: 0; margin: 0; padding: 12px 14px 0; overflow: auto; box-sizing: border-box; }
             .skill-sub { font-size: .74rem; opacity: .68; margin-top: 0; white-space: nowrap; }
             .skill-actions { display: flex; min-width: 0; max-width: 100%; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
             .skill-actions .opt-btn { min-height: 26px; padding: 3px 7px; font-size: .76rem; }
@@ -7066,6 +7309,10 @@
             .skill-settings-name { font-weight: 600; }
             .skill-settings-author { opacity: .9; padding: 0 4px; border: 1px solid var(--active-grid-contrast, rgba(127,127,127,.45)); border-radius: 3px; line-height: 1.45; }
             .skill-settings-description { margin: 0 0 5px; font-size: .72rem; line-height: 1.35; color: var(--active-text, #ddd) !important; opacity: .86; }
+            .skill-plugin-actions { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; }
+            .skill-plugin-actions[hidden] { display: none !important; }
+            .skill-plugin-actions-title { font-size: .72rem; font-weight: 600; color: var(--active-text, #ddd) !important; }
+            .skill-plugin-actions .opt-btn { width: 100%; justify-content: center; min-height: 30px; }
             .skill-node.output-open { z-index: 100; }
             .skill-output-pop { position: absolute; left: 0; top: calc(100% + 4px); z-index: 110; transition: top .15s ease; display: flex; flex-direction: column; width: 100%; max-height: 280px; overflow: hidden; border: 1px solid var(--active-grid-contrast, rgba(127,127,127,.6)); border-radius: 4px; background-color: var(--active-bg, #1e1e1e) !important; color: var(--active-text, #eee) !important; box-shadow: 0 0 0 4px var(--active-bg, #1e1e1e), 0 14px 20px -8px rgba(0,0,0,.72) !important; isolation: isolate; }
             .skill-panel .skill-output-pop .skill-output-head { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-bottom: 1px solid rgba(127,127,127,.22); background-color: var(--active-bg, #1e1e1e) !important; }
@@ -7242,13 +7489,26 @@
             .skill-panel .skill-field input[type="text"], .skill-panel .skill-field input[type="number"], .skill-panel .skill-field input[type="password"], .skill-panel .skill-field select { background-color: var(--active-button-bg, #2a2a2a) !important; color: var(--active-text, #f0f0f0) !important; }
             .skill-panel .skill-tray-item { background-color: var(--active-button-bg, #1b1b1b) !important; color: var(--active-text, #e0e0e0) !important; }
             .skill-panel .skill-desc { background-color: var(--active-bg, #1e1e1e) !important; color: var(--active-text, #eee) !important; opacity: 1 !important; }
+            .skill-panel, .skill-panel *, #optimizer-panel, #optimizer-panel * { text-shadow: none !important; }
             .skill-icon, .skill-branch-menu, .skill-zoom button, .opt-btn, .skill-tray-item { touch-action: manipulation; }
+            .skill-panel.tree-low-detail .skill-card,
+            .skill-panel.tree-low-detail .skill-branch-card,
+            .skill-panel.tree-low-detail .skill-tray-item,
+            .skill-panel.tree-low-detail .skill-inline-panel,
+            .skill-panel.tree-low-detail .skill-output-pop,
+            .skill-panel.tree-low-detail .skill-settings-pop { box-shadow: none !important; text-shadow: none !important; filter: none !important; transition: none !important; animation: none !important; }
+            .skill-panel.tree-low-detail .skill-card::before,
+            .skill-panel.tree-low-detail .skill-card::after,
+            .skill-panel.tree-low-detail .skill-glow { display: none !important; }
+            .skill-panel.tree-low-detail .skill-branch-card { background-image: none !important; }
+            .skill-panel.tree-low-detail .skill-links { opacity: .6 !important; }
             @media (pointer: coarse), (max-width: 760px) {
                 .skill-head { flex-direction: column; align-items: stretch; gap: 6px; }
                 .skill-actions { justify-content: flex-start; flex-wrap: nowrap; gap: 3px; width: 100%; }
-                .skill-actions .opt-btn { min-height: 32px; padding: 4px 6px; font-size: .68rem; white-space: nowrap; flex: 0 1 auto; }
-                .skill-title { font-size: 1rem; }
-                .skill-sub { font-size: .72rem; }
+                .skill-actions .opt-btn { min-height: 32px; padding: 4px 5px; font-size: .68rem; white-space: nowrap; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+                .skill-titlebar { flex-wrap: nowrap; align-items: baseline; gap: 6px; min-width: 0; width: 100%; overflow: hidden; }
+                .skill-title { flex: 0 0 auto; font-size: 1rem; }
+                .skill-sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .62rem; line-height: 1.2; }
                 .skill-viewport { min-height: 200px; }
                 .skill-icon { width: 34px; height: 34px; padding: 4px; }
                 .skill-icon svg { width: 16px; height: 16px; }
@@ -7455,7 +7715,7 @@
             hideNativePane()
             setNativeTabsVisible(false)
             if (state.skillPanel) state.skillPanel.style.display = 'flex'
-            if (state.panel) state.panel.style.display = 'none'
+            if (state.panel && state.panel.dataset.inTreeSettings !== '1') state.panel.style.display = 'none'
             if (state.skillTab) {
                 state.skillTab.classList.add('Mui-selected')
                 state.skillTab.setAttribute('aria-selected', 'true')
