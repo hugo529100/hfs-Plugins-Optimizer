@@ -99,6 +99,9 @@
         treePan: { x: 24, y: 20 },
         treeZoom: .9,
         selfVersion: '',
+        pluginDirs: null,
+        pluginDirKeys: null,
+        restoreHighlight: false,
         treeDrag: null,
         treeSaveTimer: null,
         treeSettings: new Set(),
@@ -1871,6 +1874,7 @@
         root.appendChild(panel)
         state.skillPanel = panel
         state.settingsEl = panel.querySelector('[data-skill-settings-pop]')
+        if (state.restoreHighlight) setRestoreHighlight(true)
         applyWorldTransform()
         renderTree()
     }
@@ -1935,9 +1939,12 @@
         const rows = (data?.list || []).map(parseRowConfig)
         state.pluginRows = rows
         state.selfVersion = String(versionData?.versions?.['Plugins-Optimizer'] || '')
+        state.pluginDirs = versionData?.directories ? new Set(versionData.directories.map(name => String(name).toLowerCase())) : null
+        state.pluginDirKeys = versionData?.directories ? new Set(versionData.directories.map(name => pluginMatchKey(name))) : null
         state.installed = makeInstalledMap(rows)
         recordPluginSignals(rows, versionData?.versions || {})
         canonicalizeTreeIds()
+        pruneUnarrangedMissingRecords()
         state.treeLoaded = true
         renderTree()
         refreshHiddenVisibility()
@@ -1950,6 +1957,10 @@
     async function refreshTreeInstalled(expected = null) {
         const lastKnown = expected ? state.installed.get(expected.id) : null
         const versionData = await rest('pluginsOptimizer_pluginVersions').catch(() => null)
+        if (versionData?.directories) {
+            state.pluginDirs = new Set(versionData.directories.map(name => String(name).toLowerCase()))
+            state.pluginDirKeys = new Set(versionData.directories.map(name => pluginMatchKey(name)))
+        }
         for (let attempt = 0; attempt < 5; attempt++) {
             const data = await apiCall('get_plugins', {}, { timeout: 30000 })
             const rows = (data?.list || []).map(parseRowConfig)
@@ -1974,6 +1985,7 @@
         }
         recordPluginSignals(state.pluginRows, versionData?.versions || {})
         canonicalizeTreeIds()
+        pruneUnarrangedMissingRecords()
         renderTree()
         const api = getGridApi()
         if (api) {
@@ -2187,6 +2199,46 @@
             ids.add(pluginMatchKey(id))
         }
         return ids
+    }
+
+    function pluginDirectoryExists(id) {
+        if (!state.pluginDirs) return null
+        const names = [id, state.installed.get(id)?.id].filter(Boolean)
+        return names.some(name => state.pluginDirs.has(String(name).toLowerCase())
+            || state.pluginDirs.has(pluginMatchKey(name))
+            || state.pluginDirKeys?.has(pluginMatchKey(name)))
+    }
+
+    // Missing directories only disappear from the Unarranged tray. Nodes placed
+    // in the actual tree are still kept until the user removes them explicitly.
+    function pruneUnarrangedMissingRecords() {
+        const tree = state.tree
+        if (!tree) return []
+        const inTree = treePluginIds()
+        const inTreeKey = id => inTree.has(id) || inTree.has(pluginMatchKey(id)) || inTree.has(pluginIdKey(id))
+        const isOrphan = id => {
+            if (state.installed.has(id) || inTreeKey(id)) return false
+            return pluginDirectoryExists(id) === false
+        }
+        const stars = Array.isArray(tree.stars) ? tree.stars : []
+        const removedStars = stars.filter(isOrphan)
+        const removed = new Set(removedStars)
+        if (removedStars.length) tree.stars = stars.filter(id => !removed.has(id))
+        for (const mapName of ['pluginMeta', 'pluginColors']) {
+            const map = tree[mapName]
+            if (!map || typeof map !== 'object') continue
+            for (const id of Object.keys(map)) {
+                if (isOrphan(id)) {
+                    removed.add(id)
+                    delete map[id]
+                }
+            }
+        }
+        for (const id of removed) delete tree.positions?.['plugin:' + id]
+        if (!removed.size) return []
+        tree.updatedAt = Date.now()
+        saveTreeNow().catch(() => {})
+        return [...removed]
     }
 
     function normalizeTree(tree) {
@@ -4532,23 +4584,21 @@
     }
 
     const LAYOUT_NOTICE_KEY = 'pluginsOptimizer.layoutRestoreNotice.v1'
+    const LAYOUT_PENDING_KEY = 'pluginsOptimizer.layoutRestorePending.v1'
+    const RESTORE_BUTTON_TITLE = 'Restore the latest saved layout (Save default or before last Reset); right-click for other snapshots'
     let layoutNoticeChecked = false
 
-    async function restoreLayoutFromNotice() {
-        try {
-            const r = await rest('pluginsOptimizer_restoreLatest')
-            if (!r?.tree) throw Error('no saved layout snapshot')
-            state.tree = normalizeTree(r.tree)
-            canonicalizeTreeIds()
-            writeTreeBackup(state.tree)
-            state.treeLoaded = true
-            renderTree()
-            refreshHiddenVisibility()
-            await saveTreeNow()
-            toast('PluginTree layout restored')
-        } catch (e) {
-            toast('Restore failed: ' + (e.message || 'unknown error'), 'error', 9000)
-        }
+    function setRestoreHighlight(on) {
+        state.restoreHighlight = !!on
+        const button = state.skillPanel?.querySelector('[data-skill-restore]')
+        if (!button) return
+        button.classList.toggle('restore-updated', state.restoreHighlight)
+        button.title = state.restoreHighlight ? 'Saved layout updated - click Restore' : RESTORE_BUTTON_TITLE
+    }
+
+    function clearRestoreHighlight() {
+        setRestoreHighlight(false)
+        try { localStorage.removeItem(LAYOUT_PENDING_KEY) } catch {}
     }
 
     function maybeOfferLayoutRestore() {
@@ -4557,16 +4607,23 @@
         const version = String(window.__OPTIMIZER_VERSION__ || state.selfVersion || '')
         if (!version) return
         let last = ''
-        try { last = localStorage.getItem(LAYOUT_NOTICE_KEY) || '' } catch {}
-        if (last === version) return
+        let pending = ''
+        try {
+            last = localStorage.getItem(LAYOUT_NOTICE_KEY) || ''
+            pending = localStorage.getItem(LAYOUT_PENDING_KEY) || ''
+        } catch {}
         const positionCount = Object.keys(state.tree.positions || {}).length
         const hasStorage = window.__OPTIMIZER_HAS_TREE__ === true || positionCount > 0
-        if (!hasStorage) return
-        try { localStorage.setItem(LAYOUT_NOTICE_KEY, version) } catch {}
-        toast('PluginTree updated to v' + version + '. Load the saved layout once to refresh positions.', undefined, 6000, {
-            label: 'Restore',
-            onClick: restoreLayoutFromNotice,
-        })
+        if (last !== version) {
+            if (!hasStorage) return
+            try {
+                localStorage.setItem(LAYOUT_NOTICE_KEY, version)
+                localStorage.setItem(LAYOUT_PENDING_KEY, version)
+            } catch {}
+            setRestoreHighlight(true)
+            return
+        }
+        if (pending === version && hasStorage) setRestoreHighlight(true)
     }
 
     const SIGNAL_KEY = 'pluginsOptimizer.pluginSignals.v1'
@@ -5896,6 +5953,7 @@
                 state.treeLoaded = true
                 renderTree()
                 refreshHiddenVisibility()
+                clearRestoreHighlight()
                 toast('Restored latest saved tree and layout')
             })
         } catch (e) { toast('Restore failed: ' + e.message, 'error') }
@@ -5911,6 +5969,7 @@
                 state.treeLoaded = true
                 renderTree()
                 refreshHiddenVisibility()
+                clearRestoreHighlight()
                 toast('Restored tree and layout positions from before the last Reset')
             })
         } catch (e) { toast('Restore failed: ' + e.message, 'error') }
@@ -6570,11 +6629,14 @@
         const add = item => {
             if (!item) return
             if (Array.isArray(item)) { item.forEach(add); return }
-            if (typeof item !== 'object' || typeof item.label !== 'string' || !item.label.trim()
-                || typeof item.run !== 'function') return
-            actions.push(item)
+            if (typeof item !== 'object' || typeof item.label !== 'string' || !item.label.trim()) return
+            const run = typeof item.run === 'function' ? item.run
+                : typeof item.onClick === 'function' ? item.onClick : null
+            if (!run) return
+            actions.push({ ...item, run })
         }
         if (Array.isArray(output)) output.forEach(add)
+        else add(output)
         return actions
     }
 
@@ -6783,18 +6845,36 @@
                 btn.addEventListener('click', async ev => {
                     ev.stopPropagation()
                     if (btn.disabled) return
+                    const originalLabel = btn.textContent
                     btn.disabled = true
+                    let confirmed = false
                     try {
-                        if (action.confirm) {
+                        const actionValues = pluginActionValues()
+                        const confirm = typeof action.confirm === 'function'
+                            ? action.confirm(actionValues) : action.confirm
+                        if (confirm) {
                             // Plugins-Optimizer's own small confirm box: transparent overlay, no page mask.
-                            const ok = await uiConfirm(String(action.confirm), action.confirmLabel || 'Confirm')
+                            const ok = await uiConfirm(String(confirm), action.confirmLabel || 'Confirm')
                             if (!ok) return
                         }
-                        await action.run(pluginActionValues())
+                        confirmed = true
+                        btn.textContent = 'Working…'
+                        const result = await action.run(actionValues)
+                        if (result === false) return
+                        if (result && typeof result === 'object' && result.ok === false)
+                            throw Error(result.error || 'action failed')
+                        const message = typeof result === 'string' && result.trim() ? result
+                            : result && typeof result === 'object' && typeof result.message === 'string' && result.message.trim()
+                                ? result.message
+                                : action.successMessage || action.success || action.label + ' completed'
+                        toast(String(message))
                     } catch (e) {
                         toast('Plugin action failed: ' + (e?.message || e), 'error', 7000)
                     } finally {
-                        btn.disabled = false
+                        if (btn.isConnected) {
+                            btn.textContent = originalLabel
+                            btn.disabled = false
+                        }
                     }
                 })
                 pluginActionsHost.appendChild(btn)
@@ -6906,6 +6986,7 @@
         const count = panel.querySelector('[data-skill-tray-count]')
         const trayWrap = panel.querySelector('.skill-tray')
         if (!tray) return
+        pruneUnarrangedMissingRecords()
         const inTree = treePluginIds()
         const stars = Array.isArray(state.tree.stars) ? state.tree.stars : []
         const inTreeKey = id => inTree.has(id) || inTree.has(pluginMatchKey(id))
@@ -7490,6 +7571,11 @@
             .skill-panel .skill-tray-item { background-color: var(--active-button-bg, #1b1b1b) !important; color: var(--active-text, #e0e0e0) !important; }
             .skill-panel .skill-desc { background-color: var(--active-bg, #1e1e1e) !important; color: var(--active-text, #eee) !important; opacity: 1 !important; }
             .skill-panel, .skill-panel *, #optimizer-panel, #optimizer-panel * { text-shadow: none !important; }
+            .skill-actions .opt-btn.restore-updated { border-color: #4caf50 !important; animation: opt-restore-breathe 1.8s ease-in-out infinite !important; }
+            @keyframes opt-restore-breathe {
+                0%, 100% { border-color: rgba(76,175,80,.35) !important; box-shadow: 0 0 0 0 rgba(76,175,80,0); }
+                50% { border-color: rgb(76,175,80) !important; box-shadow: 0 0 7px 1px rgba(76,175,80,.55); }
+            }
             .skill-icon, .skill-branch-menu, .skill-zoom button, .opt-btn, .skill-tray-item { touch-action: manipulation; }
             .skill-panel.tree-low-detail .skill-card,
             .skill-panel.tree-low-detail .skill-branch-card,

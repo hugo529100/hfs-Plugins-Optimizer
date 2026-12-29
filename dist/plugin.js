@@ -8,7 +8,7 @@
 // The proxy is deliberately scoped: only hostnames in `githubHosts` are tunneled.
 // Everything else keeps using the normal network path.
 
-exports.version = 44.2
+exports.version = 44.7
 exports.apiRequired = [12.7, 14]
 exports.description = "GitHub-only VPN proxy + persistent cache for plugin/HFS updates, a portable plugin catalog mirror, admin-panel Installed enhancements, and a draggable visual Plugin Skill Tree."
 exports.repo = "hugo529100/hfs-Plugins-Optimizer"
@@ -1982,10 +1982,12 @@ exports.init = async api => {
     async function customRestPluginVersions(params, ctx) {
         assertAdmin(ctx)
         const versions = {}
+        const directories = []
         try {
             const entries = await fs.readdir(PLUGINS_ROOT, { withFileTypes: true })
             for (const entry of entries) {
                 if (!entry.isDirectory()) continue
+                directories.push(entry.name)
                 const source = await fs.readFile(path.join(PLUGINS_ROOT, entry.name, 'plugin.js'), 'utf8').catch(() => '')
                 const match = source.match(/exports\.version\s*=\s*([^\r\n;]+)/)
                 if (!match) continue
@@ -1995,7 +1997,7 @@ exports.init = async api => {
                 if (value !== '') versions[entry.name] = value
             }
         } catch {}
-        return { ok: true, versions }
+        return { ok: true, versions, directories }
     }
 
     async function customRestOnlinePlugin(params, ctx) {
